@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantai Pandawa Bali — Surga Tersembunyi di Balik Tebing Kapur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        sand: {
+                            50: '#fdfcfb',
+                            100: '#f8f5f0',
+                            200: '#efe8dc',
+                            500: '#d4a373',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-sand-50 text-slate-800 font-sans antialiased selection:bg-ocean-500 selection:text-white">
+
+    <!-- ================= NAVBAR ================= -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex items-center justify-between glass-nav rounded-2xl px-6 py-3 shadow-sm border border-white/60">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-ocean-600 to-teal-400 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                    <i data-lucide="waves" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 block leading-none">PANDAWA</span>
+                    <span class="text-[11px] font-semibold tracking-widest text-ocean-600 uppercase">Kutuh • Bali</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#tentang" class="hover:text-ocean-600 transition-colors">Tentang</a>
+                <a href="#daya-tarik" class="hover:text-ocean-600 transition-colors">Daya Tarik</a>
+                <a href="#aktivitas" class="hover:text-ocean-600 transition-colors">Aktivitas</a>
+                <a href="#fasilitas" class="hover:text-ocean-600 transition-colors">Fasilitas</a>
+                <a href="#lokasi" class="hover:text-ocean-600 transition-colors">Lokasi</a>
+            </nav>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#tiket" class="bg-ocean-600 hover:bg-ocean-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-ocean-600/20 transition-all active:scale-95 flex items-center gap-2">
+                    <i data-lucide="ticket" class="w-4 h-4"></i>
+                    <span>Pesan Tiket</span>
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100" aria-label="Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-2 max-w-7xl mx-auto glass-nav rounded-2xl p-4 shadow-xl border border-slate-100">
+            <div class="flex flex-col space-y-3 text-sm font-medium text-slate-700">
+                <a href="#tentang" class="p-2.5 rounded-xl hover:bg-ocean-50 hover:text-ocean-600 mobile-link">Tentang Pantai</a>
+                <a href="#daya-tarik" class="p-2.5 rounded-xl hover:bg-ocean-50 hover:text-ocean-600 mobile-link">Daya Tarik & Patung</a>
+                <a href="#aktivitas" class="p-2.5 rounded-xl hover:bg-ocean-50 hover:text-ocean-600 mobile-link">Aktivitas Wisata</a>
+                <a href="#fasilitas" class="p-2.5 rounded-xl hover:bg-ocean-50 hover:text-ocean-600 mobile-link">Fasilitas & Kuliner</a>
+                <a href="#lokasi" class="p-2.5 rounded-xl hover:bg-ocean-50 hover:text-ocean-600 mobile-link">Lokasi & Jam Buka</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-12">
+        <!-- Background Image dari Folder Lokal img/ -->
+        <img 
+            src="img/pemandangan.jpeg" 
+            onerror="this.src='https://placehold.co/1920x1080/0c4a6e/0c4a6e'"
+            alt="Pemandangan Tebing dan Laut Biru Pantai Pandawa Bali" 
+            class="absolute inset-0 w-full h-full object-cover object-[50%_35%]"
+        >
+        <div class="absolute inset-0 hero-gradient"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium mb-5">
+                <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+                <span>Destinasi Unggulan Bali Selatan • Buka Setiap Hari 07.00 – 19.00 WITA</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] mb-5 drop-shadow-sm">
+                Keindahan Magis di Balik <br class="hidden sm:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-teal-200 to-amber-200">Tebing Kapur Pandawa</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-100/90 font-normal leading-relaxed mb-8">
+                Jelajahi hamparan pasir putih bersih, air laut biru toska yang tenang, megahnya tebing kapur yang dibelah, serta ikon patung Panca Pandawa yang ikonik di Desa Kutuh, Badung.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#tiket" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-ocean-500 to-teal-500 hover:from-ocean-600 hover:to-teal-600 text-white font-bold text-sm sm:text-base shadow-xl shadow-ocean-900/30 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                    <span>Pesan E-Tiket Sekarang</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#daya-tarik" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                    <span>Eksplorasi Wisata</span>
+                </a>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-6 border-t border-white/20">
+                <div>
+                    <div class="font-display font-extrabold text-xl sm:text-2xl text-white">1 Km+</div>
+                    <div class="text-[11px] text-sky-200 uppercase tracking-wider mt-1">Garis Pasir Putih</div>
+                </div>
+                <div>
+                    <div class="font-display font-extrabold text-xl sm:text-2xl text-white">6 Patung</div>
+                    <div class="text-[11px] text-sky-200 uppercase tracking-wider mt-1">Panca Pandawa & Kunti</div>
+                </div>
+                <div>
+                    <div class="font-display font-extrabold text-xl sm:text-2xl text-white">4.8 ★</div>
+                    <div class="text-[11px] text-sky-200 uppercase tracking-wider mt-1">Rating Wisatawan</div>
+                </div>
+                <div>
+                    <div class="font-display font-extrabold text-xl sm:text-2xl text-white">Rp 8.000</div>
+                    <div class="text-[11px] text-sky-200 uppercase tracking-wider mt-1">Tiket Domestik Mulai</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TENTANG SECTION ================= -->
+    <section id="tentang" class="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 relative">
+                <div class="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] relative group">
+                    <img 
+                        src="img/pandawa.jpeg" 
+                        onerror="this.src='https://placehold.co/800x600/0284c7/ffffff?text=Tebing+Pantai+Pandawa'"
+                        alt="Jalan Tebing Kapur Pantai Pandawa" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    >
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-lg flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Julukan "Secret Beach"</h4>
+                            <p class="text-xs text-slate-600">Dahulu tersembunyi di balik perbukitan kapur tinggi sebelum akses jalan dibuka membelah bukit.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-6">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-bold uppercase tracking-wider">Mengenal Pantai Pandawa</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
+                    Perpaduan Alam Eksotis dan Mahakarya Budaya Bali
+                </h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Terletak di Desa Kutuh, Kecamatan Kuta Selatan, Kabupaten Badung, <strong>Pantai Pandawa</strong> menawarkan pengalaman wisata pesisir yang unik. Sebelum mencapai bibir pantai, pengunjung akan disambut jalan beraspal mulus yang diapit dua tebing batu kapur raksasa menjulang tinggi—spot foto paling ikonik di Bali Selatan.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    Ombaknya yang relatif tenang karena terlindungi gugusan terumbu karang di lepas pantai menjadikannya sangat aman untuk berenang bersama keluarga, bermain kano, maupun bersantai menikmati matahari terbit.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                    <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-teal-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Ombak Tenang & Bersih</h4>
+                            <p class="text-xs text-slate-500 mt-1">Cocok untuk wisata keluarga dan anak-anak bermain air.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm">
+                        <i data-lucide="camera" class="w-6 h-6 text-ocean-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Spot Foto Kelas Dunia</h4>
+                            <p class="text-xs text-slate-500 mt-1">Tebing kapur dramatis, patung pewayangan, dan laut biru kristal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DAYA TARIK (ADA APA SAJA) ================= -->
+    <section id="daya-tarik" class="py-20 bg-white border-y border-slate-100 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold uppercase tracking-wider mb-3">Ada Apa Saja Di Sini?</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-4">Daya Tarik Utama Pantai Pandawa</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Setiap sudut Pantai Pandawa menyimpan keunikan visual dan budaya yang sayang untuk dilewatkan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Tebing Kapur -->
+                <div class="group rounded-3xl bg-sand-50 border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-56 overflow-hidden relative">
+                        <img 
+                            src="img/tebing.jpeg" 
+                            onerror="this.src='https://placehold.co/600x400/075985/ffffff?text=Tebing+Kapur+Kembar'"
+                            alt="Tebing Kapur Kembar" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-slate-900/70 backdrop-blur-md text-white text-xs font-semibold">Ikonik</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">1. Tebing Kapur Kembar</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Gerbang masuk ikonik berupa tebing batu kapur setinggi puluhan meter yang dibelah untuk jalur akses menuju pantai. Sangat megah untuk fotografi arsitektur alam.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 flex items-center text-xs font-semibold text-ocean-600">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-1.5"></i> Akses Utama Menuju Bibir Pantai
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Patung Panca Pandawa -->
+                <div class="group rounded-3xl bg-sand-50 border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-56 overflow-hidden relative">
+                        <img 
+                            src="img/patung.jpeg" 
+                            onerror="this.src='https://placehold.co/600x400/d4a373/ffffff?text=Patung+Panca+Pandawa'"
+                            alt="Patung Panca Pandawa" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-amber-600/90 backdrop-blur-md text-white text-xs font-semibold">Budaya</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">2. Patung Panca Pandawa & Dewi Kunti</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Enam patung batu kapur raksasa yang dipahat di dalam relung tebing: <strong>Dewi Kunti, Yudhistira, Bima, Arjuna, Nakula, dan Sadewa</strong> yang menghadap langsung ke Samudra Hindia.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 flex items-center text-xs font-semibold text-amber-700">
+                            <i data-lucide="landmark" class="w-4 h-4 mr-1.5"></i> Relung Tebing Sisi Timur
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Budidaya Rumput Laut & Pasir Putih -->
+                <div class="group rounded-3xl bg-sand-50 border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-56 overflow-hidden relative">
+                        <img 
+                            src="img/pasir.jpeg" 
+                            onerror="this.src='https://placehold.co/600x400/0d9488/ffffff?text=Pasir+Putih+dan+Laut+Toska'"
+                            alt="Pasir Putih Pantai Pandawa" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-teal-600/90 backdrop-blur-md text-white text-xs font-semibold">Alam</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">3. Lagunas Pasir Putih & Rumput Laut</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Hamparan pasir putih lembut dengan gradasi air laut biru jernih. Pengunjung juga dapat melihat langsung aktivitas petani lokal membudidayakan rumput laut di perairan dangkal.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 flex items-center text-xs font-semibold text-teal-700">
+                            <i data-lucide="sun" class="w-4 h-4 mr-1.5"></i> Sepanjang Pesisir Pantai
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= AKTIVITAS SERU ================= -->
+    <section id="aktivitas" class="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-bold uppercase tracking-wider mb-3">Aktivitas & Wahana</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Hal Seru yang Bisa Dilakukan</h2>
+            </div>
+            <p class="text-slate-600 text-sm max-w-md">Lengkapi liburan Anda dengan berbagai aktivitas air dan udara yang tersedia langsung di kawasan Pantai Pandawa.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Aktivitas 1 -->
+            <div class="p-6 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5">
+                    <i data-lucide="sailboat" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Kano & Kayak</h3>
+                <p class="text-sm text-slate-600 mb-4">Mendayung kano single atau double di atas perairan jernih dan tenang bersama keluarga.</p>
+                <div class="text-xs font-bold text-ocean-700 bg-ocean-50 px-3 py-1.5 rounded-lg inline-block">
+                    Mulai Rp 25.000 / jam
+                </div>
+            </div>
+
+            <!-- Aktivitas 2 -->
+            <div class="p-6 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-5">
+                    <i data-lucide="wind" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Paralayang (Paragliding)</h3>
+                <p class="text-sm text-slate-600 mb-4">Terbang tandem dari atas Bukit Timbis & Kutuh menyaksikan panorama garis pantai Pandawa dari udara.</p>
+                <div class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-lg inline-block">
+                    Tersedia Paket Tandem
+                </div>
+            </div>
+
+            <!-- Aktivitas 3 -->
+            <div class="p-6 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
+                    <i data-lucide="drama" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Pertunjukan Tari Kecak</h3>
+                <p class="text-sm text-slate-600 mb-4">Saksikan pementasan seni tari Kecak tradisional Bali berlatar deburan ombak saat senja hari.</p>
+                <div class="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-lg inline-block">
+                    Pukul 18.00 WITA (Jadwal Tertentu)
+                </div>
+            </div>
+
+            <!-- Aktivitas 4 -->
+            <div class="p-6 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5">
+                    <i data-lucide="umbrella" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Sunbathing & Pijat Pesisir</h3>
+                <p class="text-sm text-slate-600 mb-4">Bersantai di kursi malas (sunbed) berpayung sambil menikmati es kelapa muda dan pijat tradisional Bali.</p>
+                <div class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg inline-block">
+                    Sewa Sunbed Rp 50.000
+                </div>
+            </div>
+        </div>
+
+        <!-- Fasilitas Bar -->
+        <div id="fasilitas" class="mt-12 p-6 sm:p-8 rounded-3xl bg-slate-900 text-white grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-sky-300">
+                    <i data-lucide="car" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm">Area Parkir Luas</h4>
+                    <p class="text-xs text-slate-400">Muat ratusan mobil & bus wisata</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-teal-300">
+                    <i data-lucide="utensils" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm">Warung & Kafe Pesisir</h4>
+                    <p class="text-xs text-slate-400">Seafood segar, kelapa muda & kuliner Bali</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-amber-300">
+                    <i data-lucide="shower-head" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm">Kamar Bilas & Toilet</h4>
+                    <p class="text-xs text-slate-400">Tersebar bersih di beberapa titik</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-rose-300">
+                    <i data-lucide="life-buoy" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm">Pos Balawista (Lifeguard)</h4>
+                    <p class="text-xs text-slate-400">Pengawasan keamanan pantai aktif</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SISTEM PEMESANAN E-TIKET ================= -->
+    <section id="tiket" class="py-20 bg-gradient-to-b from-ocean-50 to-sand-100 border-t border-ocean-100 px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-ocean-600 text-white text-xs font-bold uppercase tracking-wider mb-3">Reservasi Online Resmi</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-3">Pesan E-Tiket Masuk Pantai Pandawa</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Bebas antre di loket gerbang masuk. Pilih tanggal kunjungan, jumlah tiket, dan dapatkan QR E-Tiket instan.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Form Pemesanan (Kiri) -->
+                <form id="booking-form" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100 space-y-6">
+                    
+                    <!-- Step 1: Tanggal Kunjungan -->
+                    <div>
+                        <label for="visit-date" class="block text-sm font-bold text-slate-800 mb-2">1. Pilih Tanggal Kunjungan</label>
+                        <div class="relative">
+                            <input type="date" id="visit-date" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none text-slate-800 font-medium bg-slate-50/50">
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Pilih Jenis & Jumlah Tiket -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-3">2. Jumlah Tiket Masuk & Parkir</label>
+                        <div class="space-y-3">
+                            <!-- Tiket Domestik -->
+                            <div class="flex items-center justify-between p-4 rounded-2xl border border-slate-200 hover:border-ocean-300 transition-colors">
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm sm:text-base">Wisatawan Domestik (WNI)</div>
+                                    <div class="text-xs text-slate-500">Dewasa / Anak (di atas 5 tahun)</div>
+                                    <div class="text-sm font-extrabold text-ocean-600 mt-1">Rp 8.000 <span class="text-xs font-normal text-slate-400">/ orang</span></div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="updateQty('domestik', -1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition-colors">-</button>
+                                    <span id="qty-domestik" class="w-6 text-center font-bold text-slate-900">2</span>
+                                    <button type="button" onclick="updateQty('domestik', 1)" class="w-9 h-9 rounded-xl bg-ocean-100 hover:bg-ocean-200 text-ocean-700 font-bold flex items-center justify-center transition-colors">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Tiket Mancanegara -->
+                            <div class="flex items-center justify-between p-4 rounded-2xl border border-slate-200 hover:border-ocean-300 transition-colors">
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm sm:text-base">Wisatawan Mancanegara (WNA)</div>
+                                    <div class="text-xs text-slate-500">Foreign Visitor Entry Pass</div>
+                                    <div class="text-sm font-extrabold text-ocean-600 mt-1">Rp 15.000 <span class="text-xs font-normal text-slate-400">/ person</span></div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="updateQty('wna', -1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition-colors">-</button>
+                                    <span id="qty-wna" class="w-6 text-center font-bold text-slate-900">0</span>
+                                    <button type="button" onclick="updateQty('wna', 1)" class="w-9 h-9 rounded-xl bg-ocean-100 hover:bg-ocean-200 text-ocean-700 font-bold flex items-center justify-center transition-colors">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Add-on Paket Kano -->
+                            <div class="flex items-center justify-between p-4 rounded-2xl border border-teal-200 bg-teal-50/40">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-slate-900 text-sm sm:text-base">Voucher Sewa Kano (1 Jam)</span>
+                                        <span class="px-2 py-0.5 rounded-md bg-teal-600 text-white text-[10px] font-bold">HEMAT</span>
+                                    </div>
+                                    <div class="text-xs text-slate-500">Termasuk pelampung & dayung (1-2 orang)</div>
+                                    <div class="text-sm font-extrabold text-teal-700 mt-1">Rp 25.000 <span class="text-xs font-normal text-slate-400">/ kano</span></div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="updateQty('kano', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center transition-colors">-</button>
+                                    <span id="qty-kano" class="w-6 text-center font-bold text-slate-900">0</span>
+                                    <button type="button" onclick="updateQty('kano', 1)" class="w-9 h-9 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold flex items-center justify-center transition-colors">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Pilihan Parkir Kendaraan -->
+                            <div class="pt-2">
+                                <label for="vehicle-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Retribusi Parkir Kendaraan (Opsional)</label>
+                                <select id="vehicle-type" onchange="calculateTotal()" class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:border-ocean-500 outline-none">
+                                    <option value="0">Tanpa Kendaraan / Jalan Kaki (Rp 0)</option>
+                                    <option value="2000">Sepeda Motor (Rp 2.000)</option>
+                                    <option value="5000" selected>Mobil Pribadi (Rp 5.000)</option>
+                                    <option value="10000">Minibus / Elf / Bus (Rp 10.000)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Data Pemesan -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <label class="block text-sm font-bold text-slate-800 mb-3">3. Data Pemesan E-Tiket</label>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="guest-name" class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap *</label>
+                                <input type="text" id="guest-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ocean-500 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="guest-whatsapp" class="block text-xs font-semibold text-slate-600 mb-1">Nomor WhatsApp *</label>
+                                <input type="tel" id="guest-whatsapp" required placeholder="0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ocean-500 outline-none text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="guest-email" class="block text-xs font-semibold text-slate-600 mb-1">Alamat Email (Untuk Pengiriman E-Tiket) *</label>
+                                <input type="email" id="guest-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ocean-500 outline-none text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Metode Pembayaran -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-2">4. Metode Pembayaran</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment" value="QRIS" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-ocean-600 peer-checked:bg-ocean-50 text-center transition-all">
+                                    <div class="font-bold text-xs sm:text-sm text-slate-900">QRIS</div>
+                                    <div class="text-[10px] text-slate-500">Instan & Bebas Admin</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment" value="Virtual Account" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-ocean-600 peer-checked:bg-ocean-50 text-center transition-all">
+                                    <div class="font-bold text-xs sm:text-sm text-slate-900">Transfer VA</div>
+                                    <div class="text-[10px] text-slate-500">BCA / Mandiri / BRI</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment" value="E-Wallet" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-ocean-600 peer-checked:bg-ocean-50 text-center transition-all">
+                                    <div class="font-bold text-xs sm:text-sm text-slate-900">E-Wallet</div>
+                                    <div class="text-[10px] text-slate-500">GoPay / OVO / DANA</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Pesan Error Inline -->
+                    <div id="form-error" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                        <span id="form-error-text">Silakan pilih minimal 1 tiket masuk.</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-ocean-600 to-teal-500 hover:from-ocean-700 hover:to-teal-600 text-white font-bold text-base shadow-lg shadow-ocean-600/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        <span>Bayar & Terbitkan E-Tiket</span>
+                    </button>
+                </form>
+
+                <!-- Ringkasan Pesanan (Kanan - Sticky) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100">
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                            <h3 class="font-display font-bold text-lg text-slate-900">Ringkasan Pesanan</h3>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Konfirmasi Instan</span>
+                        </div>
+
+                        <div class="py-4 space-y-3 text-sm">
+                            <div class="flex justify-between text-slate-600">
+                                <span>Tanggal Kunjungan</span>
+                                <span id="summary-date" class="font-bold text-slate-900">-</span>
+                            </div>
+                            <div id="summary-items" class="space-y-2.5 pt-2 border-t border-slate-100">
+                                <!-- Diisi secara dinamis oleh JS -->
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-dashed border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-500 block">Total Pembayaran</span>
+                                <span id="summary-total" class="font-display font-extrabold text-2xl text-ocean-700">Rp 21.000</span>
+                            </div>
+                            <div class="text-right text-[11px] text-slate-400">
+                                Termasuk Pajak &<br>Asuransi Jasa Raharja
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Ketentuan -->
+                    <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-900 space-y-2">
+                        <div class="font-bold flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
+                            <span>Informasi Penting Pengunjung:</span>
+                        </div>
+                        <ul class="list-disc pl-4 space-y-1 text-amber-800/90">
+                            <li>Tunjukkan kode QR E-Tiket pada petugas di gerbang masuk utama Pantai Pandawa.</li>
+                            <li>Anak di bawah usia 5 tahun gratis tiket masuk.</li>
+                            <li>Dilarang membuang sampah sembarangan & merusak batu karang.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LOKASI & FOOTER ================= -->
+    <footer id="lokasi" class="bg-slate-900 text-slate-300 pt-16 pb-10 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-ocean-500 flex items-center justify-center text-white">
+                        <i data-lucide="waves" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-display font-extrabold text-xl text-white tracking-tight">PANTAI PANDAWA</span>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Dikelola secara profesional oleh Badan Usaha Milik Desa Adat (BUMDA) Kutuh untuk pariwisata berkelanjutan di Bali Selatan.
+                </p>
+                <div class="space-y-2 text-sm pt-2">
+                    <div class="flex items-start gap-2.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-ocean-400 shrink-0 mt-1"></i>
+                        <span>Jl. Pantai Pandawa, Desa Kutuh, Kec. Kuta Selatan, Kabupaten Badung, Bali 80361</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="clock" class="w-4 h-4 text-ocean-400 shrink-0"></i>
+                        <span>Setiap Hari: 07.00 – 19.00 WITA</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="phone" class="w-4 h-4 text-ocean-400 shrink-0"></i>
+                        <span>Pusat Informasi: +62 361 8498 765</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-3 space-y-3">
+                <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Navigasi Cepat</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="#tentang" class="hover:text-white transition-colors">Sejarah & Profil</a></li>
+                    <li><a href="#daya-tarik" class="hover:text-white transition-colors">Patung Panca Pandawa</a></li>
+                    <li><a href="#aktivitas" class="hover:text-white transition-colors">Kano & Paralayang</a></li>
+                    <li><a href="#tiket" class="hover:text-white transition-colors">Pemesanan E-Tiket</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4 space-y-3">
+                <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Akses & Jarak Tempuh</h4>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-slate-700/70 text-xs space-y-2.5">
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Dari Bandara Ngurah Rai</span>
+                        <span class="font-semibold text-white">± 35 Menit (18 km)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Dari Garuda Wisnu Kencana (GWK)</span>
+                        <span class="font-semibold text-white">± 15 Menit (7 km)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Dari Pura Luhur Uluwatu</span>
+                        <span class="font-semibold text-white">± 25 Menit (14 km)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+            <p>&copy; 2026 Portal Wisata Pantai Pandawa Kutuh, Bali. Hak Cipta Dilindungi.</p>
+            <p>Pesona Alam & Budaya Bali Selatan</p>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL E-TIKET BERHASIL ================= -->
+    <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl animate-[fadeIn_0.25s_ease-out]">
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-ocean-600 to-teal-500 p-6 text-white text-center relative">
+                <button onclick="closeTicketModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white" aria-label="Tutup">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="check-circle" class="w-7 h-7 text-white"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-xl">E-Tiket Berhasil Diterbitkan!</h3>
+                <p class="text-xs text-sky-100 mt-1">Simpan atau tangkap layar (screenshot) tiket ini</p>
+            </div>
+
+            <!-- Isi Tiket -->
+            <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Kode Booking</span>
+                        <span id="modal-booking-code" class="font-mono font-extrabold text-lg text-ocean-700">PDW-849201</span>
+                    </div>
+                    <button onclick="copyBookingCode()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span id="copy-label">Salin</span>
+                    </button>
+                </div>
+
+                <!-- Simulasi QR Code SVG -->
+                <div class="flex flex-col items-center justify-center py-3 border-y border-dashed border-slate-200">
+                    <div class="p-3 bg-white border-2 border-slate-900 rounded-2xl shadow-sm">
+                        <svg class="w-32 h-32 text-slate-900" viewBox="0 0 100 100" fill="currentColor">
+                            <rect x="10" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="17" y="17" width="11" height="11"/>
+                            <rect x="65" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="72" y="17" width="11" height="11"/>
+                            <rect x="10" y="65" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="17" y="72" width="11" height="11"/>
+                            <rect x="45" y="12" width="8" height="8"/>
+                            <rect x="45" y="28" width="8" height="15"/>
+                            <rect x="12" y="45" width="15" height="8"/>
+                            <rect x="35" y="48" width="12" height="12"/>
+                            <rect x="55" y="45" width="10" height="8"/>
+                            <rect x="75" y="45" width="13" height="13"/>
+                            <rect x="45" y="68" width="8" height="20"/>
+                            <rect x="62" y="65" width="14" height="8"/>
+                            <rect x="80" y="78" width="10" height="10"/>
+                            <rect x="60" y="80" width="12" height="8"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] text-slate-400 mt-2">Pindai QR ini di Gerbang Utama Pantai Pandawa</span>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Nama Pengunjung</span>
+                        <span id="modal-guest-name" class="font-bold text-slate-900">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Tanggal Berlaku</span>
+                        <span id="modal-visit-date" class="font-bold text-slate-900">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Rincian</span>
+                        <span id="modal-details" class="font-semibold text-slate-800 text-right">-</span>
+                    </div>
+                    <div class="flex justify-between pt-2 border-t border-slate-100 text-sm">
+                        <span class="font-bold text-slate-700">Total Lunas (<span id="modal-payment">QRIS</span>)</span>
+                        <span id="modal-total" class="font-extrabold text-teal-600">Rp 0</span>
+                    </div>
+                </div>
+
+                <button onclick="closeTicketModal()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors">
+                    Selesai & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT EXTERNAL ================= -->
+    <script src="script.js"></script>
+</body>
+</html>

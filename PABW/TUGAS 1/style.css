@@ -1,0 +1,58 @@
+/* Kustomisasi Scrollbar Browser */
+::-webkit-scrollbar {
+width: 10px;
+}
+
+::-webkit-scrollbar-track {
+background: #f8f5f0;
+}
+
+::-webkit-scrollbar-thumb {
+background: #cbd5e1;
+border-radius: 9999px;
+border: 2px solid #f8f5f0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: #0284c7;
+}
+
+/* Efek Kaca (Glassmorphism) untuk Navigasi */
+.glass-nav {
+background: rgba(255, 255, 255, 0.85);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+}
+
+/* Lapisan Gradasi Gelap pada Bagian Hero */
+.hero-gradient {
+background: linear-gradient(
+to bottom,
+rgba(12, 74, 110, 0.45) 0%,
+rgba(12, 74, 110, 0.2) 50%,
+rgba(15, 23, 42, 0.85) 100%
+);
+}
+
+/* Animasi Muncul Modal E-Tiket */
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: scale(0.95) translateY(8px);
+}
+to {
+opacity: 1;
+transform: scale(1) translateY(0);
+}
+}
+
+/* Penyesuaian Input Tanggal agar Rapi di Semua Browser */
+input[type="date"]::-webkit-calendar-picker-indicator {
+cursor: pointer;
+opacity: 0.7;
+transition: opacity 0.2s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+opacity: 1;
+}
