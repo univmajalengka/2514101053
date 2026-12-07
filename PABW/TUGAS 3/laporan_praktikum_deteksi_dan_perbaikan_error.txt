@@ -1,0 +1,201 @@
+================================================================================
+
+LAPORAN PRAKTIKUM: MENULIS KODE DENGAN PRINSIP GUIDELINES DAN BEST PRACTICES
+
+MATERI: MENANGANI ERROR DI APLIKASI (PHP & MYSQL)
+
+================================================================================
+
+================================================================================
+
+NAMA     : MUHAMMAD HAIDAR FIHR AUFILLAH
+NPM      : 2514101053
+SEMESTER : 3
+
+================================================================================
+
+DAFTAR FILE APLIKASI:
+
+1. Form-daftar.php (Tampilan Front-End Isian Pendaftaran)
+
+2. koneksi.php (Konfigurasi Koneksi ke Database)
+
+3. proses-pendaftaran-2.php (Pemrosesan dan Penyimpanan Data ke Database)
+
+
+
+--------------------------------------------------------------------------------
+
+URAIAN DETEKSI ERROR PER FILE, PENJELASAN & SOLUSI PERBAIKAN
+
+--------------------------------------------------------------------------------
+
+
+
+================================================================================
+
+A. FILE: koneksi.php (Koneksi Database)
+
+================================================================================
+
+1. Error Fungsi Koneksi Database Usang (Deprecated/Removed)
+
+   - Pesan Error:
+
+     Fatal error: Uncaught Error: Call to undefined function mysql_connect() in koneksi.php on line 8
+
+   - Penjelasan:
+
+     Kode awal menggunakan fungsi `mysql_connect()`. Ekstensi `mysql_*` sudah dihapus secara permanen sejak PHP versi 7.0 ke atas karena memiliki celah keamanan dan tidak mendukung fitur modern.
+
+   - Cara Memperbaiki:
+
+     Mengganti fungsi `mysql_connect()` menjadi `mysqli_connect()` serta mengatur standar karakter dengan `mysqli_set_charset($db, "utf8mb4")`.
+
+
+
+2. Error Handling Tidak Aman (Information Disclosure)
+
+   - Pesan Error:
+
+     Warning: mysqli_connect(): (HY000/1045): Access denied for user 'root'@'localhost'
+
+   - Penjelasan:
+
+     Penggunaan `die("Gagal terhubung: " . mysqli_connect_error())` membocorkan detail konfigurasi server dan username database secara langsung ke layar browser pengguna.
+
+   - Cara Memperbaiki:
+
+     Mengaktifkan `mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT)` dan membungkus koneksi dalam blok `try-catch`. Detail error dicatat secara internal menggunakan `error_log()`, sementara pengguna hanya diberi pesan umum yang aman.
+
+
+
+
+
+================================================================================
+
+B. FILE: Form-daftar.php (Form Pendaftaran Siswa)
+
+================================================================================
+
+1. Error Target Pemrosesan Form Tidak Ditemukan (404 Not Found)
+
+   - Pesan Error:
+
+     Not Found (404): The requested URL /proses-pendaftaran.php was not found on this server.
+
+   - Penjelasan:
+
+     Atribut `action` pada tag `<form>` mengarah ke `proses-pendaftaran.php`, sedangkan nama file pemroses sebenarnya adalah `proses-pendaftaran-2.php` (terdapat perbedaan penamaan dan huruf kapital).
+
+   - Cara Memperbaiki:
+
+     Menyesuaikan atribut pada tag form menjadi `<form action="proses-pendaftaran-2.php" method="POST">`.
+
+
+
+2. Ketidaksesuaian Atribut 'name' pada Elemen Input
+
+   - Pesan Error:
+
+     (Memicu error pada file proses): Warning: Undefined array key "sekolah_asal"
+
+   - Penjelasan:
+
+     Pada elemen input sekolah asal tertulis `name="asal_sekolah"`, tidak sinkron dengan kunci indeks array `$_POST['sekolah_asal']` yang ditangkap di sisi server.
+
+   - Cara Memperbaiki:
+
+     Menyeragamkan atribut menjadi `name="sekolah_asal"` serta menambahkan atribut `required` pada setiap input sebagai validasi dasar di sisi klien (front-end).
+
+
+
+
+
+================================================================================
+
+C. FILE: proses-pendaftaran-2.php (Proses Pendaftaran Siswa)
+
+================================================================================
+
+1. Error Pemanggilan File Koneksi (Failed to Open Stream)
+
+   - Pesan Error:
+
+     Warning: include(koneksi_db.php): Failed to open stream: No such file or directory in proses-pendaftaran-2.php on line 3
+
+   - Penjelasan:
+
+     Pemanggilan file menggunakan `include("koneksi_db.php")` gagal karena nama file yang benar adalah `koneksi.php`. Selain itu, `include()` hanya menghasilkan *Warning* (skrip tetap lanjut berjalan meskipun koneksi gagal), yang berakibat fatal pada baris query berikutnya.
+
+   - Cara Memperbaiki:
+
+     Menggunakan `require_once("koneksi.php");` agar sistem langsung menghentikan eksekusi jika file koneksi krusial tidak ditemukan, serta memastikan penulisan huruf kecil sesuai nama file asli (case-sensitive).
+
+
+
+2. Error Undefined Array Key saat Membaca Input Form
+
+   - Pesan Error:
+
+     Warning: Undefined array key "sekolah_asal" in proses-pendaftaran-2.php on line 12
+
+   - Penjelasan:
+
+     Terjadi ketika skrip mencoba mengakses kunci array `$_POST` yang tidak dikirim oleh form (akibat perbedaan atribut `name` atau akses langsung tanpa submit).
+
+   - Cara Memperbaiki:
+
+     Menggunakan operator null coalescing (`$sekolah = trim($_POST['sekolah_asal'] ?? '');`) dan mengecek method pengiriman menggunakan `$_SERVER['REQUEST_METHOD'] === 'POST'`.
+
+
+
+3. Error Sintaks SQL & Celah Keamanan SQL Injection
+
+   - Pesan Error:
+
+     Fatal error: Uncaught mysqli_sql_exception: Unknown column 'Budi' in 'field list' in proses-pendaftaran-2.php on line 16
+
+   - Penjelasan:
+
+     Pada query `INSERT INTO calon_siswa ... VALUE ($nama, ...)`, variabel `$nama` yang bertipe string tidak diapit tanda kutip tunggal, sehingga MySQL membacanya sebagai nama kolom. Selain itu, memasukkan variabel user langsung ke query membuka celah berbahaya **SQL Injection**.
+
+   - Cara Memperbaiki:
+
+     Menerapkan **Prepared Statements** menggunakan `mysqli_prepare()`, `mysqli_stmt_bind_param()`, dan `mysqli_stmt_execute()` untuk memisahkan perintah SQL dari data inputan pengguna, serta membungkus proses eksekusi dengan blok `try-catch`.
+
+
+
+
+
+================================================================================
+
+D. SCRIPT DATABASE (calon_siswa.sql)
+
+================================================================================
+
+CREATE DATABASE IF NOT EXISTS pendaftaran_siswa;
+
+USE pendaftaran_siswa;
+
+
+
+CREATE TABLE `calon_siswa` (
+
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+
+  `nama` VARCHAR(64) NOT NULL,
+
+  `alamat` VARCHAR(255) NOT NULL,
+
+  `jenis_kelamin` VARCHAR(16) NOT NULL,
+
+  `agama` VARCHAR(16) NOT NULL,
+
+  `sekolah_asal` VARCHAR(64) NOT NULL,
+
+  PRIMARY KEY (`id`)
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+================================================================================
